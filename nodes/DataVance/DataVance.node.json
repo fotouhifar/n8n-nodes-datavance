@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-datavance.dataVance",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Finance & Accounting"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://datavance.com.au/docs/authentication"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://datavance.com.au/docs"
+			}
+		]
+	}
+}
