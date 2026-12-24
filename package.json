@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-datavance",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n node for DataVance: check Australian ABNs, screen supplier invoices for fraud and duplicates, match invoices to purchase orders, read receipts and validate Peppol e-invoices",
 	"license": "MIT",
 	"homepage": "https://datavance.com.au",
@@ -36,6 +36,9 @@
 	"files": [
 		"dist"
 	],
+	"publishConfig": {
+		"access": "public"
+	},
 	"n8n": {
 		"n8nNodesApiVersion": 1,
 		"strict": true,
