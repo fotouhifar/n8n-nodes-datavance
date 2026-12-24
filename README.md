@@ -27,6 +27,8 @@ One key works for every action. The credential's connection test uses ABN valida
 
 File actions read one document per item from a binary field (`data` by default): PDF, scan, photo or DOCX for invoices and receipts, UBL 2.1 XML for e-invoices. Sample files to try: [datavance.com.au/samples](https://datavance.com.au/samples).
 
+To see every action at once, import [`examples/all-actions.json`](examples/all-actions.json) (**Workflows → Import from File**), pick your credential on the DataVance nodes and run it. It uses the public sample files.
+
 ## Good to know
 
 - When a request needs fixing (for example an unreadable file), the node fails with DataVance's message. Turn on **Continue On Fail** to get the message as data instead.

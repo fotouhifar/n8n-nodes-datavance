@@ -1,0 +1,382 @@
+{
+  "name": "DataVance: every action with the sample files",
+  "active": false,
+  "nodes": [
+    {
+      "id": "n1",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "n2",
+      "name": "Validate ABN",
+      "type": "n8n-nodes-datavance.dataVance",
+      "typeVersion": 1,
+      "position": [
+        400,
+        300
+      ],
+      "parameters": {
+        "resource": "businessNumber",
+        "operation": "validateAbn",
+        "abn": "51 824 753 556",
+        "additionalFields": {
+          "businessName": "Australian Taxation Office"
+        }
+      },
+      "credentials": {
+        "dataVanceApi": {
+          "name": "DataVance account"
+        }
+      }
+    },
+    {
+      "id": "n3",
+      "name": "Validate ACN",
+      "type": "n8n-nodes-datavance.dataVance",
+      "typeVersion": 1,
+      "position": [
+        600,
+        300
+      ],
+      "parameters": {
+        "resource": "businessNumber",
+        "operation": "validateAcn",
+        "acn": "004 085 616",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "dataVanceApi": {
+          "name": "DataVance account"
+        }
+      }
+    },
+    {
+      "id": "n4",
+      "name": "Search by Name",
+      "type": "n8n-nodes-datavance.dataVance",
+      "typeVersion": 1,
+      "position": [
+        800,
+        300
+      ],
+      "parameters": {
+        "resource": "businessNumber",
+        "operation": "search",
+        "name": "Australian Taxation Office",
+        "filters": {
+          "maxResults": 3
+        }
+      },
+      "credentials": {
+        "dataVanceApi": {
+          "name": "DataVance account"
+        }
+      }
+    },
+    {
+      "id": "n5",
+      "name": "Participant",
+      "type": "n8n-nodes-datavance.dataVance",
+      "typeVersion": 1,
+      "position": [
+        1000,
+        300
+      ],
+      "parameters": {
+        "resource": "eInvoice",
+        "operation": "participant",
+        "lookupBy": "abn",
+        "lookupValue": "51824753556"
+      },
+      "credentials": {
+        "dataVanceApi": {
+          "name": "DataVance account"
+        }
+      }
+    },
+    {
+      "id": "n6",
+      "name": "Get invoice",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        300
+      ],
+      "parameters": {
+        "url": "https://datavance.com.au/samples/invoice-harbour-lane.pdf",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "n7",
+      "name": "Fraud",
+      "type": "n8n-nodes-datavance.dataVance",
+      "typeVersion": 1,
+      "position": [
+        1400,
+        300
+      ],
+      "parameters": {
+        "resource": "invoice",
+        "operation": "fraud",
+        "binaryPropertyName": "data",
+        "additionalFields": {
+          "context": "{\n  \"known_vendors\": [\n    {\n      \"name\": \"Harbour Lane Supplies Pty Ltd\",\n      \"abn\": \"90551661605\",\n      \"bank_details\": \"BSB 999-001 Account 8765 4321\",\n      \"currency\": \"AUD\",\n      \"recent_totals\": [912.40, 1024.65, 887.10]\n    }\n  ]\n}\n"
+        }
+      },
+      "credentials": {
+        "dataVanceApi": {
+          "name": "DataVance account"
+        }
+      }
+    },
+    {
+      "id": "n8",
+      "name": "Duplicate",
+      "type": "n8n-nodes-datavance.dataVance",
+      "typeVersion": 1,
+      "position": [
+        1600,
+        300
+      ],
+      "parameters": {
+        "resource": "invoice",
+        "operation": "duplicate",
+        "binaryPropertyName": "data",
+        "remember": false,
+        "additionalFields": {
+          "externalRef": "demo-1"
+        }
+      },
+      "credentials": {
+        "dataVanceApi": {
+          "name": "DataVance account"
+        }
+      }
+    },
+    {
+      "id": "n9",
+      "name": "PO Match",
+      "type": "n8n-nodes-datavance.dataVance",
+      "typeVersion": 1,
+      "position": [
+        1800,
+        300
+      ],
+      "parameters": {
+        "resource": "invoice",
+        "operation": "poMatch",
+        "binaryPropertyName": "data",
+        "po": "{\n  \"po_number\": \"PO-5583\",\n  \"lines\": [\n    {\n      \"sku\": \"HLS-PAL-1200\",\n      \"description\": \"Timber pallet 1200 x 1000 mm\",\n      \"quantity\": 20,\n      \"unit_cost\": 18.5\n    },\n    {\n      \"sku\": \"HLS-STR-500\",\n      \"description\": \"Stretch wrap 500 mm x 300 m\",\n      \"quantity\": 12,\n      \"unit_cost\": 24.9\n    },\n    {\n      \"sku\": \"HLS-TAP-48\",\n      \"description\": \"Packing tape 48 mm, carton of 36\",\n      \"quantity\": 5,\n      \"unit_cost\": 39.0\n    }\n  ]\n}\n",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "dataVanceApi": {
+          "name": "DataVance account"
+        }
+      }
+    },
+    {
+      "id": "n10",
+      "name": "Get receipt",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2000,
+        300
+      ],
+      "parameters": {
+        "url": "https://datavance.com.au/samples/receipt-corner-hardware.jpg",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "n11",
+      "name": "Receipt",
+      "type": "n8n-nodes-datavance.dataVance",
+      "typeVersion": 1,
+      "position": [
+        2200,
+        300
+      ],
+      "parameters": {
+        "resource": "receipt",
+        "operation": "extract",
+        "binaryPropertyName": "data",
+        "verifyAbn": true
+      },
+      "credentials": {
+        "dataVanceApi": {
+          "name": "DataVance account"
+        }
+      }
+    },
+    {
+      "id": "n12",
+      "name": "Get e-invoice",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2400,
+        300
+      ],
+      "parameters": {
+        "url": "https://datavance.com.au/samples/pint-anz-invoice-valid.xml",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "n13",
+      "name": "E-Invoice",
+      "type": "n8n-nodes-datavance.dataVance",
+      "typeVersion": 1,
+      "position": [
+        2600,
+        300
+      ],
+      "parameters": {
+        "resource": "eInvoice",
+        "operation": "validate",
+        "binaryPropertyName": "data"
+      },
+      "credentials": {
+        "dataVanceApi": {
+          "name": "DataVance account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Validate ABN",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get invoice",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get receipt",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get e-invoice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate ABN": {
+      "main": [
+        [
+          {
+            "node": "Validate ACN",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate ACN": {
+      "main": [
+        [
+          {
+            "node": "Search by Name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search by Name": {
+      "main": [
+        [
+          {
+            "node": "Participant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get invoice": {
+      "main": [
+        [
+          {
+            "node": "Fraud",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Duplicate",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "PO Match",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get receipt": {
+      "main": [
+        [
+          {
+            "node": "Receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get e-invoice": {
+      "main": [
+        [
+          {
+            "node": "E-Invoice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
