@@ -172,15 +172,13 @@ const properties: INodeProperties[] = [
 			{
 				name: 'Look Up Participant',
 				value: 'participant',
-				// eslint-disable-next-line n8n-nodes-base/node-param-operation-option-action-miscased
-				action: 'Look up a Peppol participant',
+				action: 'Look up a participant',
 				description: 'Find out whether a business can receive Peppol e-invoices',
 			},
 			{
 				name: 'Validate',
 				value: 'validate',
-				// eslint-disable-next-line n8n-nodes-base/node-param-operation-option-action-miscased
-				action: 'Validate an e-invoice',
+				action: 'Validate an electronic invoice',
 				description: 'Check a UBL e-invoice against the Peppol PINT A-NZ rules',
 			},
 		],
